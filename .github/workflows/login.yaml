@@ -10,20 +10,11 @@ on:
 
 jobs:
   login:
+    needs: [docker-publish]
     name: Deploy Login Image
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v6
-      - name: Publish Login Docker Image
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: kiwix/login
-          on-master: latest
-          restrict-to: kiwix/container-images
-          context: login
-          registries: ghcr.io
-          credentials: GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
 
       - name: Deploy Login changes to login.kiwix.org
         uses: actions-hub/kubectl@master
@@ -31,3 +22,15 @@ jobs:
           KUBE_CONFIG: ${{ secrets.LOGIN_KUBE_CONFIG }}
         with:
           args: rollout restart deployments login -n login
+
+  docker-publish:
+    name: Publish Login Docker Image
+    if: github.repository == 'kiwix/container-images'
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: kiwix/login
+      context: login
+      on-main: latest
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
