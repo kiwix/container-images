@@ -12,17 +12,12 @@ jobs:
 
   ftpd:
     name: Deploy ftpd Image
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v6
-      - name: Publish Docker Image
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: kiwix/ftpd
-          on-master: latest
-          restrict-to: kiwix/container-images
-          context: ftpd
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    if: github.repository == 'kiwix/container-images'
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: kiwix/ftpd
+      context: ftpd
+      on-main: latest
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}

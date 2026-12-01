@@ -12,17 +12,12 @@ jobs:
 
   matomo:
     name: Deploy Matomo Image
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v6
-      - name: Publish Docker Image
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: kiwix/matomo
-          on-master: 5.14.3-fpm
-          restrict-to: kiwix/container-images
-          context: matomo
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    if: github.repository == 'kiwix/container-images'
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: kiwix/matomo
+      context: matomo
+      on-main: 5.14.3-fpm
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
