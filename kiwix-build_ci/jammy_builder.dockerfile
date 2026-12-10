@@ -22,8 +22,8 @@ RUN apt update -q \
     libasound2 libxrandr2 libxdamage1 libxcomposite1 \
     libxtst6 libxi6 libwayland-dev libcups2 \
     libxcb-icccm4 libxcb-shape0 libxcb-keysyms1 libxcb-xkb1 libxcb-cursor0 \
-# Temporary (until libtorrent is made a dependency in kiwix-build)
-    libtorrent-rasterbar-dev \
+# OpenSSL headers, needed to build libtorrent
+    libssl-dev \
 # To create the appimage of kiwix-desktop
     libfuse2 fuse patchelf \
 # Flatpak tools
